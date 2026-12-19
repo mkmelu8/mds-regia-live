@@ -35,11 +35,19 @@ function play() {
     }
     item = lineup[index];
   }
-  const slide = item && item.kind !== "cartello" ? Schermi.render(item) : null;
-  const text = slide ? JSON.stringify(item) : "card";
+  // Compare first, build after: render() makes new <img> tags, and the page asks twice a second.
+  // Building it every time made OBS fetch the pictures again and again until the page froze.
+  const want = item && item.kind !== "cartello" ? item : null;
+  const text = want ? JSON.stringify(want) : "card";
   if (text === shown) return;
   const first = shown === null;
   shown = text;
+  let slide = null;
+  try {
+    slide = want ? Schermi.render(want) : null;
+  } catch (error) {
+    console.error(error); // a screen that cannot be drawn: the card instead
+  }
   const spec = first ? { style: "taglio", s: 0 } : t("curtain_change");
   const card = $("card");
   for (const old of [...$("slide").children]) Transizioni.play(old, spec, "out").then(() => old.remove());
@@ -87,5 +95,18 @@ async function look() {
   }
 }
 
-look();
-setInterval(look, 500);
+// One look at a time: a slow answer must not pile up requests (OBS gives a page only a few).
+let busy = false;
+async function tick() {
+  if (busy) return;
+  busy = true;
+  try {
+    await look();
+  } catch (error) {
+    console.error(error);
+  } finally {
+    busy = false;
+  }
+}
+tick();
+setInterval(tick, 500);
