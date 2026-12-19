@@ -1,0 +1,1405 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-23T21:40:00+01:00",
+ "site": {
+  "name": "MDS-Portal",
+  "url": "https://www.mds-portal.com",
+  "logo_url": null
+ },
+ "live": [
+  {
+   "id": 51,
+   "title": "Legends Cars a Oulton Park",
+   "type": "4fun",
+   "type_label": "4Fun",
+   "sim": "rf2",
+   "status": "in_corso",
+   "start": "2026-12-23T21:00:00+01:00",
+   "end": null,
+   "race_start": "2026-12-23T21:30:00+01:00",
+   "track": "Oulton Park Fosters",
+   "car": "Legends Cars",
+   "server": "Server esempio",
+   "format": "Mini Champ",
+   "sessions": [
+    {
+     "name": "Prove",
+     "minutes": 15
+    },
+    {
+     "name": "Qualifica",
+     "minutes": 8
+    },
+    {
+     "name": "Gara 1",
+     "minutes": 20
+    },
+    {
+     "name": "Gara 2",
+     "minutes": 20
+    }
+   ],
+   "registered": 14,
+   "max_drivers": 20,
+   "competition_id": 7,
+   "competition_name": "4Fun 2026",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": "Un oggetto digitale «Casco d'oro» al vincitore",
+   "url": "https://www.mds-portal.com/evento/51",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  }
+ ],
+ "next": [
+  {
+   "id": 52,
+   "title": "Nissan GT500 a Suzuka",
+   "type": "hotlap",
+   "type_label": "Hotlap Challenge",
+   "sim": "rf2",
+   "status": "programmato",
+   "start": "2026-12-28T00:00:00+01:00",
+   "end": null,
+   "race_start": null,
+   "track": "Suzuka International",
+   "car": "Nissan GT500",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [
+    {
+     "name": "Prove",
+     "minutes": 60
+    }
+   ],
+   "registered": null,
+   "max_drivers": null,
+   "competition_id": 8,
+   "competition_name": "Nissan GT500 Hotlap Challenge",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/52",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  },
+  {
+   "id": 53,
+   "title": "Audi 90 GTO a Road Atlanta",
+   "type": "campionato",
+   "type_label": "Campionato",
+   "sim": "rf2",
+   "status": "programmato",
+   "start": "2026-12-30T21:00:00+01:00",
+   "end": null,
+   "race_start": "2026-12-30T21:30:00+01:00",
+   "track": "Road Atlanta",
+   "car": "Audi 90 GTO",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [
+    {
+     "name": "Prove",
+     "minutes": 20
+    },
+    {
+     "name": "Qualifica",
+     "minutes": 10
+    },
+    {
+     "name": "Gara",
+     "minutes": 40
+    }
+   ],
+   "registered": 9,
+   "max_drivers": 24,
+   "competition_id": 9,
+   "competition_name": "Audi 90 GTO Campionato",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": "Coppa",
+   "url": "https://www.mds-portal.com/evento/53",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  },
+  {
+   "id": 54,
+   "title": "Formula Pro a Matsusaka con un titolo davvero molto lungo per vedere il taglio",
+   "type": "timeattack",
+   "type_label": "Time Attack",
+   "sim": "rf2",
+   "status": "programmato",
+   "start": "2027-01-04T00:00:00+01:00",
+   "end": null,
+   "race_start": null,
+   "track": "Matsusaka 2015 Grand Prix",
+   "car": "Formula Pro",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [],
+   "registered": null,
+   "max_drivers": null,
+   "competition_id": 10,
+   "competition_name": "Time Attack 2027",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/54",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  },
+  {
+   "id": 55,
+   "title": "BMW M4 Class 1 a Road Atlanta",
+   "type": "4fun",
+   "type_label": "4Fun",
+   "sim": "rf2",
+   "status": "programmato",
+   "start": "2027-01-06T21:00:00+01:00",
+   "end": null,
+   "race_start": "2027-01-06T21:30:00+01:00",
+   "track": "Road Atlanta",
+   "car": "BMW M4 Class 1",
+   "server": "Server esempio",
+   "format": "Reverse Rush",
+   "sessions": [
+    {
+     "name": "Prove",
+     "minutes": 15
+    },
+    {
+     "name": "Qualifica",
+     "minutes": 8
+    },
+    {
+     "name": "Gara 1",
+     "minutes": 22
+    },
+    {
+     "name": "Gara 2",
+     "minutes": 22
+    }
+   ],
+   "registered": 3,
+   "max_drivers": null,
+   "competition_id": 7,
+   "competition_name": "4Fun 2026",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/55",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  },
+  {
+   "id": 56,
+   "title": "MINI JCW a Brands Hatch",
+   "type": "hotlap",
+   "type_label": "Hotlap Challenge",
+   "sim": "rf2",
+   "status": "programmato",
+   "start": "2027-01-11T00:00:00+01:00",
+   "end": null,
+   "race_start": null,
+   "track": "Brands Hatch Indy",
+   "car": "MINI Challenge JCW",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [],
+   "registered": null,
+   "max_drivers": null,
+   "competition_id": 11,
+   "competition_name": "MINI Challenge JCW Hotlap Challenge",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/56",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   }
+  }
+ ],
+ "last": [
+  {
+   "id": 45,
+   "title": "Legends Cars a Knockhill",
+   "type": "4fun",
+   "type_label": "4Fun",
+   "sim": "rf2",
+   "status": "concluso",
+   "start": "2026-12-16T21:30:00+01:00",
+   "end": null,
+   "race_start": null,
+   "track": "Knockhill International",
+   "car": "Legends Cars",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [],
+   "registered": null,
+   "max_drivers": null,
+   "competition_id": 7,
+   "competition_name": "4Fun 2026",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/45",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   },
+   "results": [
+    {
+     "pos": 1,
+     "name": "Marco Bianchi",
+     "short_name": "Bianchi M.",
+     "avatar_url": "https://example.invalid/avatar0.jpg",
+     "team": "MDS Racing",
+     "best_lap": "1:43.399",
+     "gap": null,
+     "points": 25,
+     "status": null
+    },
+    {
+     "pos": 2,
+     "name": "Luca Verdi",
+     "short_name": "Verdi L.",
+     "avatar_url": null,
+     "team": null,
+     "best_lap": "1:43.436",
+     "gap": "+0.512",
+     "points": 18,
+     "status": null
+    },
+    {
+     "pos": 3,
+     "name": "Paolo Neri",
+     "short_name": "Neri P.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "best_lap": "1:43.473",
+     "gap": "+1.024",
+     "points": 15,
+     "status": null
+    },
+    {
+     "pos": 4,
+     "name": "Andrea Gialli",
+     "short_name": "Gialli A.",
+     "avatar_url": "https://example.invalid/avatar3.jpg",
+     "team": null,
+     "best_lap": "1:43.510",
+     "gap": "+1.536",
+     "points": 12,
+     "status": null
+    },
+    {
+     "pos": 5,
+     "name": "Simone Russo",
+     "short_name": "Russo S.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "best_lap": "1:43.547",
+     "gap": "+2.048",
+     "points": 10,
+     "status": null
+    },
+    {
+     "pos": 6,
+     "name": "Davide Ferri",
+     "short_name": "Ferri D.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "best_lap": "1:44.584",
+     "gap": "+2.560",
+     "points": 8,
+     "status": null
+    },
+    {
+     "pos": 7,
+     "name": "Matteo Galli",
+     "short_name": "Galli M.",
+     "avatar_url": "https://example.invalid/avatar6.jpg",
+     "team": null,
+     "best_lap": "1:44.621",
+     "gap": "+3.072",
+     "points": 6,
+     "status": null
+    },
+    {
+     "pos": 8,
+     "name": "Fabio Conti",
+     "short_name": "Conti F.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "best_lap": "1:44.658",
+     "gap": "+3.584",
+     "points": 4,
+     "status": null
+    },
+    {
+     "pos": 9,
+     "name": "Stefano Riva",
+     "short_name": "Riva S.",
+     "avatar_url": null,
+     "team": null,
+     "best_lap": "1:44.695",
+     "gap": "+4.096",
+     "points": 2,
+     "status": null
+    },
+    {
+     "pos": 10,
+     "name": "Giorgio Longo",
+     "short_name": "Longo G.",
+     "avatar_url": "https://example.invalid/avatar9.jpg",
+     "team": "Scuderia Esempio",
+     "best_lap": "1:44.732",
+     "gap": "+4.608",
+     "points": 1,
+     "status": null
+    }
+   ],
+   "fastest_lap": {
+    "name": "Paolo Neri",
+    "short_name": "Neri P.",
+    "time": "1:43.101"
+   }
+  },
+  {
+   "id": 44,
+   "title": "Nissan GT500 a Kyalami",
+   "type": "hotlap",
+   "type_label": "Hotlap Challenge",
+   "sim": "rf2",
+   "status": "concluso",
+   "start": "2026-12-08T00:00:00+01:00",
+   "end": null,
+   "race_start": null,
+   "track": "Kyalami",
+   "car": "Nissan GT500",
+   "server": "Server esempio",
+   "format": null,
+   "sessions": [],
+   "registered": null,
+   "max_drivers": null,
+   "competition_id": 8,
+   "competition_name": "Nissan GT500 Hotlap Challenge",
+   "image_url": null,
+   "track_image_url": null,
+   "prize": null,
+   "url": "https://www.mds-portal.com/evento/44",
+   "campo_nuovo_sconosciuto": {
+    "x": 1
+   },
+   "results": [
+    {
+     "pos": 1,
+     "name": "Marco Bianchi",
+     "short_name": "Bianchi M.",
+     "avatar_url": "https://example.invalid/avatar0.jpg",
+     "team": "MDS Racing",
+     "best_lap": "1:43.399",
+     "gap": null,
+     "points": 25,
+     "status": null
+    },
+    {
+     "pos": 2,
+     "name": "Luca Verdi",
+     "short_name": "Verdi L.",
+     "avatar_url": null,
+     "team": null,
+     "best_lap": "1:43.436",
+     "gap": "+0.512",
+     "points": 18,
+     "status": null
+    },
+    {
+     "pos": 3,
+     "name": "Paolo Neri",
+     "short_name": "Neri P.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "best_lap": "1:43.473",
+     "gap": "+1.024",
+     "points": 15,
+     "status": null
+    },
+    {
+     "pos": 4,
+     "name": "Andrea Gialli",
+     "short_name": "Gialli A.",
+     "avatar_url": "https://example.invalid/avatar3.jpg",
+     "team": null,
+     "best_lap": "1:43.510",
+     "gap": "+1.536",
+     "points": 12,
+     "status": null
+    },
+    {
+     "pos": 5,
+     "name": "Simone Russo",
+     "short_name": "Russo S.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "best_lap": "1:43.547",
+     "gap": "+2.048",
+     "points": 10,
+     "status": null
+    },
+    {
+     "pos": 6,
+     "name": "Davide Ferri",
+     "short_name": "Ferri D.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "best_lap": "1:44.584",
+     "gap": "+2.560",
+     "points": 8,
+     "status": null
+    },
+    {
+     "pos": 7,
+     "name": "Matteo Galli",
+     "short_name": "Galli M.",
+     "avatar_url": "https://example.invalid/avatar6.jpg",
+     "team": null,
+     "best_lap": "1:44.621",
+     "gap": "+3.072",
+     "points": 6,
+     "status": null
+    },
+    {
+     "pos": 8,
+     "name": "Fabio Conti",
+     "short_name": "Conti F.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "best_lap": "1:44.658",
+     "gap": "+3.584",
+     "points": 4,
+     "status": null
+    },
+    {
+     "pos": 9,
+     "name": "Stefano Riva",
+     "short_name": "Riva S.",
+     "avatar_url": null,
+     "team": null,
+     "best_lap": "1:44.695",
+     "gap": "+4.096",
+     "points": 2,
+     "status": null
+    },
+    {
+     "pos": 10,
+     "name": "Giorgio Longo",
+     "short_name": "Longo G.",
+     "avatar_url": "https://example.invalid/avatar9.jpg",
+     "team": "Scuderia Esempio",
+     "best_lap": "1:44.732",
+     "gap": "+4.608",
+     "points": 1,
+     "status": null
+    }
+   ],
+   "fastest_lap": {
+    "name": "Paolo Neri",
+    "short_name": "Neri P.",
+    "time": "1:43.101"
+   }
+  }
+ ],
+ "competitions": [
+  {
+   "id": 7,
+   "name": "4Fun 2026",
+   "type": "4fun",
+   "type_label": "4Fun",
+   "year": 2026,
+   "events_total": 6,
+   "events_done": 4,
+   "next_event_id": 51,
+   "url": "https://www.mds-portal.com/competizione/7",
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Marco Bianchi",
+     "short_name": "Bianchi M.",
+     "avatar_url": "https://example.invalid/avatar0.jpg",
+     "team": "MDS Racing",
+     "points": 120,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 2,
+     "name": "Luca Verdi",
+     "short_name": "Verdi L.",
+     "avatar_url": null,
+     "team": null,
+     "points": 114,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 3,
+     "name": "Paolo Neri",
+     "short_name": "Neri P.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 108,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 4,
+     "name": "Andrea Gialli",
+     "short_name": "Gialli A.",
+     "avatar_url": "https://example.invalid/avatar3.jpg",
+     "team": null,
+     "points": 102,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 5,
+     "name": "Simone Russo",
+     "short_name": "Russo S.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": 96,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 6,
+     "name": "Davide Ferri",
+     "short_name": "Ferri D.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "points": 90,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 7,
+     "name": "Matteo Galli",
+     "short_name": "Galli M.",
+     "avatar_url": "https://example.invalid/avatar6.jpg",
+     "team": null,
+     "points": 84,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 8,
+     "name": "Fabio Conti",
+     "short_name": "Conti F.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 78,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 9,
+     "name": "Stefano Riva",
+     "short_name": "Riva S.",
+     "avatar_url": null,
+     "team": null,
+     "points": 72,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 10,
+     "name": "Giorgio Longo",
+     "short_name": "Longo G.",
+     "avatar_url": "https://example.invalid/avatar9.jpg",
+     "team": "Scuderia Esempio",
+     "points": 66,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 11,
+     "name": "Nicola Fabbri",
+     "short_name": "Fabbri N.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "points": 60,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 12,
+     "name": "Enrico Sala",
+     "short_name": "Sala E.",
+     "avatar_url": null,
+     "team": null,
+     "points": 54,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 13,
+     "name": "Alberto Moretti",
+     "short_name": "Moretti A.",
+     "avatar_url": "https://example.invalid/avatar12.jpg",
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 48,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 14,
+     "name": "Franco Testa",
+     "short_name": "Testa F.",
+     "avatar_url": null,
+     "team": null,
+     "points": 42,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 15,
+     "name": "Ivan Greco",
+     "short_name": "Greco I.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": 36,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 16,
+     "name": "Omar Villa",
+     "short_name": "Villa O.",
+     "avatar_url": "https://example.invalid/avatar15.jpg",
+     "team": "MDS Racing",
+     "points": 30,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 17,
+     "name": "Pietro Costa",
+     "short_name": "Costa P.",
+     "avatar_url": null,
+     "team": null,
+     "points": 24,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 18,
+     "name": "Ugo Marini",
+     "short_name": "Marini U.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 18,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 19,
+     "name": "Rino Leone",
+     "short_name": "Leone R.",
+     "avatar_url": "https://example.invalid/avatar18.jpg",
+     "team": null,
+     "points": 12,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 20,
+     "name": "Tommaso Barbieri-Castiglioni dei Monti",
+     "short_name": "Monti T.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": 6,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Nissan GT500 Hotlap Challenge",
+   "type": "hotlap",
+   "type_label": "Hotlap Challenge",
+   "year": 2026,
+   "events_total": 4,
+   "events_done": 1,
+   "next_event_id": 52,
+   "url": "https://www.mds-portal.com/competizione/8",
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Marco Bianchi",
+     "short_name": "Bianchi M.",
+     "avatar_url": "https://example.invalid/avatar0.jpg",
+     "team": "MDS Racing",
+     "points": 120,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 2,
+     "name": "Luca Verdi",
+     "short_name": "Verdi L.",
+     "avatar_url": null,
+     "team": null,
+     "points": 114,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 3,
+     "name": "Paolo Neri",
+     "short_name": "Neri P.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 108,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 4,
+     "name": "Andrea Gialli",
+     "short_name": "Gialli A.",
+     "avatar_url": "https://example.invalid/avatar3.jpg",
+     "team": null,
+     "points": 102,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 5,
+     "name": "Simone Russo",
+     "short_name": "Russo S.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": 96,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 6,
+     "name": "Davide Ferri",
+     "short_name": "Ferri D.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "points": 90,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 7,
+     "name": "Matteo Galli",
+     "short_name": "Galli M.",
+     "avatar_url": "https://example.invalid/avatar6.jpg",
+     "team": null,
+     "points": 84,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 8,
+     "name": "Fabio Conti",
+     "short_name": "Conti F.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": 78,
+     "best_lap": null,
+     "gap": null,
+     "events": 3
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Time Attack 2027",
+   "type": "timeattack",
+   "type_label": "Time Attack",
+   "year": 2027,
+   "events_total": 10,
+   "events_done": 0,
+   "next_event_id": 54,
+   "url": "https://www.mds-portal.com/competizione/10",
+   "standings": [
+    {
+     "pos": 1,
+     "name": "Marco Bianchi",
+     "short_name": "Bianchi M.",
+     "avatar_url": "https://example.invalid/avatar0.jpg",
+     "team": "MDS Racing",
+     "points": null,
+     "best_lap": "1:43.399",
+     "gap": null,
+     "events": 3
+    },
+    {
+     "pos": 2,
+     "name": "Luca Verdi",
+     "short_name": "Verdi L.",
+     "avatar_url": null,
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.452",
+     "gap": "+0.053",
+     "events": 3
+    },
+    {
+     "pos": 3,
+     "name": "Paolo Neri",
+     "short_name": "Neri P.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": null,
+     "best_lap": "1:43.505",
+     "gap": "+0.106",
+     "events": 3
+    },
+    {
+     "pos": 4,
+     "name": "Andrea Gialli",
+     "short_name": "Gialli A.",
+     "avatar_url": "https://example.invalid/avatar3.jpg",
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.558",
+     "gap": "+0.159",
+     "events": 3
+    },
+    {
+     "pos": 5,
+     "name": "Simone Russo",
+     "short_name": "Russo S.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": null,
+     "best_lap": "1:43.611",
+     "gap": "+0.212",
+     "events": 3
+    },
+    {
+     "pos": 6,
+     "name": "Davide Ferri",
+     "short_name": "Ferri D.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "points": null,
+     "best_lap": "1:43.664",
+     "gap": "+0.265",
+     "events": 3
+    },
+    {
+     "pos": 7,
+     "name": "Matteo Galli",
+     "short_name": "Galli M.",
+     "avatar_url": "https://example.invalid/avatar6.jpg",
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.717",
+     "gap": "+0.318",
+     "events": 3
+    },
+    {
+     "pos": 8,
+     "name": "Fabio Conti",
+     "short_name": "Conti F.",
+     "avatar_url": null,
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": null,
+     "best_lap": "1:43.770",
+     "gap": "+0.371",
+     "events": 3
+    },
+    {
+     "pos": 9,
+     "name": "Stefano Riva",
+     "short_name": "Riva S.",
+     "avatar_url": null,
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.823",
+     "gap": "+0.424",
+     "events": 3
+    },
+    {
+     "pos": 10,
+     "name": "Giorgio Longo",
+     "short_name": "Longo G.",
+     "avatar_url": "https://example.invalid/avatar9.jpg",
+     "team": "Scuderia Esempio",
+     "points": null,
+     "best_lap": "1:43.876",
+     "gap": "+0.477",
+     "events": 3
+    },
+    {
+     "pos": 11,
+     "name": "Nicola Fabbri",
+     "short_name": "Fabbri N.",
+     "avatar_url": null,
+     "team": "MDS Racing",
+     "points": null,
+     "best_lap": "1:43.929",
+     "gap": "+0.530",
+     "events": 3
+    },
+    {
+     "pos": 12,
+     "name": "Enrico Sala",
+     "short_name": "Sala E.",
+     "avatar_url": null,
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.982",
+     "gap": "+0.583",
+     "events": 3
+    },
+    {
+     "pos": 13,
+     "name": "Alberto Moretti",
+     "short_name": "Moretti A.",
+     "avatar_url": "https://example.invalid/avatar12.jpg",
+     "team": "Team Lungo Nome Corse Sportive Associate",
+     "points": null,
+     "best_lap": "1:43.1035",
+     "gap": "+0.636",
+     "events": 3
+    },
+    {
+     "pos": 14,
+     "name": "Franco Testa",
+     "short_name": "Testa F.",
+     "avatar_url": null,
+     "team": null,
+     "points": null,
+     "best_lap": "1:43.1088",
+     "gap": "+0.689",
+     "events": 3
+    },
+    {
+     "pos": 15,
+     "name": "Ivan Greco",
+     "short_name": "Greco I.",
+     "avatar_url": null,
+     "team": "Scuderia Esempio",
+     "points": null,
+     "best_lap": "1:43.1141",
+     "gap": "+0.742",
+     "events": 3
+    }
+   ]
+  }
+ ],
+ "rankings": {
+  "dr": [
+   {
+    "pos": 1,
+    "name": "Marco Bianchi",
+    "short_name": "Bianchi M.",
+    "avatar_url": "https://example.invalid/avatar0.jpg",
+    "team": "MDS Racing",
+    "value": "1800",
+    "class": "Platino"
+   },
+   {
+    "pos": 2,
+    "name": "Luca Verdi",
+    "short_name": "Verdi L.",
+    "avatar_url": null,
+    "team": null,
+    "value": "1777",
+    "class": "Platino"
+   },
+   {
+    "pos": 3,
+    "name": "Paolo Neri",
+    "short_name": "Neri P.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "1754",
+    "class": "Platino"
+   },
+   {
+    "pos": 4,
+    "name": "Andrea Gialli",
+    "short_name": "Gialli A.",
+    "avatar_url": "https://example.invalid/avatar3.jpg",
+    "team": null,
+    "value": "1731",
+    "class": "Platino"
+   },
+   {
+    "pos": 5,
+    "name": "Simone Russo",
+    "short_name": "Russo S.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "1708",
+    "class": "Oro"
+   },
+   {
+    "pos": 6,
+    "name": "Davide Ferri",
+    "short_name": "Ferri D.",
+    "avatar_url": null,
+    "team": "MDS Racing",
+    "value": "1685",
+    "class": "Oro"
+   },
+   {
+    "pos": 7,
+    "name": "Matteo Galli",
+    "short_name": "Galli M.",
+    "avatar_url": "https://example.invalid/avatar6.jpg",
+    "team": null,
+    "value": "1662",
+    "class": "Oro"
+   },
+   {
+    "pos": 8,
+    "name": "Fabio Conti",
+    "short_name": "Conti F.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "1639",
+    "class": "Oro"
+   },
+   {
+    "pos": 9,
+    "name": "Stefano Riva",
+    "short_name": "Riva S.",
+    "avatar_url": null,
+    "team": null,
+    "value": "1616",
+    "class": "Oro"
+   },
+   {
+    "pos": 10,
+    "name": "Giorgio Longo",
+    "short_name": "Longo G.",
+    "avatar_url": "https://example.invalid/avatar9.jpg",
+    "team": "Scuderia Esempio",
+    "value": "1593",
+    "class": "Oro"
+   },
+   {
+    "pos": 11,
+    "name": "Nicola Fabbri",
+    "short_name": "Fabbri N.",
+    "avatar_url": null,
+    "team": "MDS Racing",
+    "value": "1570",
+    "class": "Oro"
+   },
+   {
+    "pos": 12,
+    "name": "Enrico Sala",
+    "short_name": "Sala E.",
+    "avatar_url": null,
+    "team": null,
+    "value": "1547",
+    "class": "Oro"
+   },
+   {
+    "pos": 13,
+    "name": "Alberto Moretti",
+    "short_name": "Moretti A.",
+    "avatar_url": "https://example.invalid/avatar12.jpg",
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "1524",
+    "class": "Argento"
+   },
+   {
+    "pos": 14,
+    "name": "Franco Testa",
+    "short_name": "Testa F.",
+    "avatar_url": null,
+    "team": null,
+    "value": "1501",
+    "class": "Argento"
+   },
+   {
+    "pos": 15,
+    "name": "Ivan Greco",
+    "short_name": "Greco I.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "1478",
+    "class": "Argento"
+   },
+   {
+    "pos": 16,
+    "name": "Omar Villa",
+    "short_name": "Villa O.",
+    "avatar_url": "https://example.invalid/avatar15.jpg",
+    "team": "MDS Racing",
+    "value": "1455",
+    "class": "Argento"
+   },
+   {
+    "pos": 17,
+    "name": "Pietro Costa",
+    "short_name": "Costa P.",
+    "avatar_url": null,
+    "team": null,
+    "value": "1432",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 18,
+    "name": "Ugo Marini",
+    "short_name": "Marini U.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "1409",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 19,
+    "name": "Rino Leone",
+    "short_name": "Leone R.",
+    "avatar_url": "https://example.invalid/avatar18.jpg",
+    "team": null,
+    "value": "1386",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 20,
+    "name": "Tommaso Barbieri-Castiglioni dei Monti",
+    "short_name": "Monti T.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "1363",
+    "class": "Bronzo"
+   }
+  ],
+  "sr": [
+   {
+    "pos": 1,
+    "name": "Marco Bianchi",
+    "short_name": "Bianchi M.",
+    "avatar_url": "https://example.invalid/avatar0.jpg",
+    "team": "MDS Racing",
+    "value": "3,90",
+    "class": "Platino"
+   },
+   {
+    "pos": 2,
+    "name": "Luca Verdi",
+    "short_name": "Verdi L.",
+    "avatar_url": null,
+    "team": null,
+    "value": "3,83",
+    "class": "Platino"
+   },
+   {
+    "pos": 3,
+    "name": "Paolo Neri",
+    "short_name": "Neri P.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "3,76",
+    "class": "Platino"
+   },
+   {
+    "pos": 4,
+    "name": "Andrea Gialli",
+    "short_name": "Gialli A.",
+    "avatar_url": "https://example.invalid/avatar3.jpg",
+    "team": null,
+    "value": "3,69",
+    "class": "Platino"
+   },
+   {
+    "pos": 5,
+    "name": "Simone Russo",
+    "short_name": "Russo S.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "3,62",
+    "class": "Oro"
+   },
+   {
+    "pos": 6,
+    "name": "Davide Ferri",
+    "short_name": "Ferri D.",
+    "avatar_url": null,
+    "team": "MDS Racing",
+    "value": "3,55",
+    "class": "Oro"
+   },
+   {
+    "pos": 7,
+    "name": "Matteo Galli",
+    "short_name": "Galli M.",
+    "avatar_url": "https://example.invalid/avatar6.jpg",
+    "team": null,
+    "value": "3,48",
+    "class": "Oro"
+   },
+   {
+    "pos": 8,
+    "name": "Fabio Conti",
+    "short_name": "Conti F.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "3,41",
+    "class": "Oro"
+   },
+   {
+    "pos": 9,
+    "name": "Stefano Riva",
+    "short_name": "Riva S.",
+    "avatar_url": null,
+    "team": null,
+    "value": "3,34",
+    "class": "Oro"
+   },
+   {
+    "pos": 10,
+    "name": "Giorgio Longo",
+    "short_name": "Longo G.",
+    "avatar_url": "https://example.invalid/avatar9.jpg",
+    "team": "Scuderia Esempio",
+    "value": "3,27",
+    "class": "Oro"
+   },
+   {
+    "pos": 11,
+    "name": "Nicola Fabbri",
+    "short_name": "Fabbri N.",
+    "avatar_url": null,
+    "team": "MDS Racing",
+    "value": "3,20",
+    "class": "Oro"
+   },
+   {
+    "pos": 12,
+    "name": "Enrico Sala",
+    "short_name": "Sala E.",
+    "avatar_url": null,
+    "team": null,
+    "value": "3,13",
+    "class": "Oro"
+   },
+   {
+    "pos": 13,
+    "name": "Alberto Moretti",
+    "short_name": "Moretti A.",
+    "avatar_url": "https://example.invalid/avatar12.jpg",
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "3,06",
+    "class": "Argento"
+   },
+   {
+    "pos": 14,
+    "name": "Franco Testa",
+    "short_name": "Testa F.",
+    "avatar_url": null,
+    "team": null,
+    "value": "2,99",
+    "class": "Argento"
+   },
+   {
+    "pos": 15,
+    "name": "Ivan Greco",
+    "short_name": "Greco I.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "2,92",
+    "class": "Argento"
+   },
+   {
+    "pos": 16,
+    "name": "Omar Villa",
+    "short_name": "Villa O.",
+    "avatar_url": "https://example.invalid/avatar15.jpg",
+    "team": "MDS Racing",
+    "value": "2,85",
+    "class": "Argento"
+   },
+   {
+    "pos": 17,
+    "name": "Pietro Costa",
+    "short_name": "Costa P.",
+    "avatar_url": null,
+    "team": null,
+    "value": "2,78",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 18,
+    "name": "Ugo Marini",
+    "short_name": "Marini U.",
+    "avatar_url": null,
+    "team": "Team Lungo Nome Corse Sportive Associate",
+    "value": "2,71",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 19,
+    "name": "Rino Leone",
+    "short_name": "Leone R.",
+    "avatar_url": "https://example.invalid/avatar18.jpg",
+    "team": null,
+    "value": "2,64",
+    "class": "Bronzo"
+   },
+   {
+    "pos": 20,
+    "name": "Tommaso Barbieri-Castiglioni dei Monti",
+    "short_name": "Monti T.",
+    "avatar_url": null,
+    "team": "Scuderia Esempio",
+    "value": "2,57",
+    "class": "Bronzo"
+   }
+  ],
+  "ta": []
+ },
+ "season": {
+  "year": 2026,
+  "events_done": 21,
+  "events_next": 22,
+  "pilots": 38
+ },
+ "altro_campo": null
+}

@@ -14,7 +14,6 @@ from typing import Any
 MAX_BYTES = 2_000_000
 CAMERAS = {
     "trackside": ("Bordo pista", "SCV_TRACKSIDE"),
-    "tvcockpit": ("TV a bordo", "SCV_TV_COCKPIT"),
     "cockpit": ("Abitacolo", "SCV_COCKPIT"),
     "nose": ("Muso", "SCV_NOSECAM"),
     "chase": ("Insegui", "SCV_SWINGMAN"),
@@ -26,6 +25,8 @@ SESSIONS = {
     "WARMUP": ("practice", "Warm up"),
     "RACE": ("race", "Gara"),
 }
+# Graphics that show a list the control panel saves for them: grid, standings, results.
+DATA_GRAPHICS = ("startingOrder", "midraceResults", "sessionResults")
 OUT = {"FSTAT_DNF": "RIT", "FSTAT_DQ": "SQ"}
 NO_LAP_LIMIT = 100_000
 
@@ -204,3 +205,32 @@ class GameLink:
 
     def overlays_write(self, state: dict[str, Any]) -> None:
         self._request("/webdata/overlays", "POST", json.dumps(state).encode("utf-8"))
+
+    def _post(self, path: str, data: Any) -> None:
+        self._request(path, "POST", json.dumps(data).encode("utf-8"))
+
+    def graphic_data(self, key: str) -> str | None:
+        """Hand the game the list a graphic shows, as the game's control panel does when its
+        button is pressed: the grid, the standings and the results don't read the race by
+        themselves, they show what the panel saved under /webdata (empty: only the title).
+        For the results, returns the session's name, which the graphic must be set to."""
+        if key not in DATA_GRAPHICS:
+            return None
+        info = json.loads(self._request("/rest/watch/sessionInfo"))
+        rows = json.loads(self._request("/rest/watch/standings"))
+        rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+        rows.sort(key=lambda r: _whole(r.get("position")) or 999)
+        if key != "sessionResults":
+            self._post(f"/webdata/{key}", rows)
+            return None
+        session = _text(info.get("session") if isinstance(info, dict) else "")
+        if not session.isalnum():
+            raise GameError("Sessione del gioco sconosciuta")
+        self._post(f"/webdata/results/{session}", rows)
+        try:
+            names = json.loads(self._request("/webdata/resultSessions"))
+        except (GameError, ValueError):
+            names = []
+        names = [n for n in names if isinstance(n, str)] if isinstance(names, list) else []
+        self._post("/webdata/resultSessions", [*names, session] if session not in names else names)
+        return session

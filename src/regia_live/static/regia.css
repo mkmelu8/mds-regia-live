@@ -162,3 +162,12 @@ dialog p { margin: 6px 0 10px; }
 #desk .hint { font-size: 11px; }
 #session-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #curtain[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+
+/* Drivers' site: status, running orders to put on air, link to the page that composes them. */
+#portal-sec { grid-column: 1 / -1; }
+#portal-status.bad { color: var(--bad); }
+#portal-lineups:empty { display: none; }
+#desk a.button { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 29px; padding: 1px 6px;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--raised); color: var(--text); text-decoration: none;
+  font: 600 13px/1.1 var(--cond); text-transform: uppercase; letter-spacing: .03em; }
+#desk a.button:hover { border-color: #47505E; }

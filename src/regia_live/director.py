@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import Config
-from .game import CAMERAS, GameError
+from .game import CAMERAS, DATA_GRAPHICS, GameError
 from .marks import WATCHED, Detector, Mark, MarkBook
 from .moments import Watcher
 from .rf2gfx import (
@@ -122,6 +122,8 @@ class Director:
         self._session: tuple[str, str] | None = None
         self._lost = 0
         self._lock = asyncio.Lock()
+        self.wipe_s, self.live_wipe_s = WIPE_S, LIVE_WIPE_S
+        """When to cut under the game's replay wipe: set from the transitions (studio.py)."""
 
     def _load(self) -> Settings:
         if self._path and self._path.exists():
@@ -188,6 +190,13 @@ class Director:
         async with self._lock:
             if not self.gfx.state:
                 raise ValueError("Le grafiche del gioco non sono ancora pronte: il gioco è aperto?")
+            if key in DATA_GRAPHICS and not self.gfx.visible().get(key):
+                try:
+                    session = await asyncio.to_thread(self._game.graphic_data, key)
+                except (GameError, ValueError) as exc:
+                    raise ValueError("Il gioco non ha dato la classifica: riprova") from exc
+                if session:
+                    self.gfx.state[key].setdefault("settings", {})["selectedSession"] = session
             for i, state in enumerate(self.gfx.toggle(key)):
                 if i:
                     await self._sleep(PAUSE_S)
@@ -264,7 +273,7 @@ class Director:
         if wipe:
             # As the game's panel does: the replay wipe covers the jump back in time.
             await self._write_gfx(self.gfx.replay_wipe())
-            await self._sleep(WIPE_S)
+            await self._sleep(self.wipe_s)
         now = self._clock()
         await self._call(self._game.replay, True)
         await self._call(self._game.replay_time, mark.start)
@@ -287,7 +296,7 @@ class Director:
             # the wipe back to live starts first and covers the cut
             off, back = self.gfx.replay_off()
             await self._write_gfx(off)
-            await self._sleep(LIVE_WIPE_S)
+            await self._sleep(self.live_wipe_s)
         await self._call(self._game.replay, False)
         if self.held is not None:
             await self._call(self._game.focus, self.held)

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Regia · Schermo</title>
+<link rel="stylesheet" href="/static/schermo.css">
+<style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }</style>
+<script src="/static/transizioni.js" defer></script>
+<script src="/static/schermo-render.js" defer></script>
+<script src="/static/schermo.js" defer></script>
+</head>
+<!-- For OBS, see-through 1920x1080 browser sources:
+     /schermo            what the panels put on air: screens, picture, corner logo, countdown, pop-ups;
+     /schermo/<kind>?id= always the same screen;
+     /popup, /countdown  only the pop-ups, only the countdown. -->
+<body>
+<div id="stage" aria-live="polite"></div>
+<div id="picture" class="layer"></div>
+<div id="bug" class="layer"></div>
+<div id="countdown" class="layer"></div>
+<div id="popup" class="layer" aria-live="polite"></div>
+</body>
+</html>

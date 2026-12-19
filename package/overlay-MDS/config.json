@@ -41,7 +41,7 @@
       "autoToggleWith": []
     },
     "countdown": {
-      "countdownSeconds": 300,
+      "countdownSeconds": 600,
       "backgroundVideo": "",
       "backgroundImage": "",
       "logos": [

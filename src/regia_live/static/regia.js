@@ -338,6 +338,47 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
 });
 
+// Drivers' site: a small box here, the screens are composed in /portale.
+
+async function drawPortal() {
+  let p;
+  try {
+    p = await call("/api/portale");
+  } catch {
+    return;
+  }
+  const time = (iso) => (iso ? iso.slice(11, 16) : "");
+  let text = !p.enabled ? "Spento (portal_url vuoto)" : p.has_data ? `Dati delle ${time(p.updated_at)}` : "In attesa del sito…";
+  if (p.warning || p.error) text += ` · ${p.warning || p.error}`;
+  if (p.on_air.label) text += ` · In onda: ${p.on_air.label}`;
+  $("portal-status").textContent = text;
+  $("portal-status").classList.toggle("bad", Boolean(p.error || p.warning));
+  rebuild("portal-lineups", p.lineups, (l) => `${l.id}=${l.name}`, (l) => {
+    const node = button(l.name, null, l.id); // onclick below, with the latest state
+    node.title = "Su /schermo in rotazione; di nuovo: la toglie";
+    return node;
+  });
+  press("portal-lineups", (id) => id === p.on_air.lineup);
+  for (const node of $("portal-lineups").querySelectorAll("button")) {
+    node.onclick = () => act("/api/portale/onda", p.on_air.lineup === node.dataset.value ? {} : { lineup: node.dataset.value });
+  }
+  $("portal-off").disabled = !(p.on_air.key || p.on_air.lineup);
+  try {
+    const layers = await call("/api/livelli");
+    const c = layers.countdown;
+    $("countdown-go").setAttribute("aria-pressed", String(Boolean(c)));
+    $("countdown-go").textContent = c ? "Ferma il conto alla rovescia" : "Conto alla rovescia";
+    $("popup-off").disabled = !layers.popup.current && !layers.popup.queue.length;
+  } catch {
+    // shown at the next round
+  }
+}
+$("countdown-go").onclick = () => act("/api/conto", { action: $("countdown-go").getAttribute("aria-pressed") === "true" ? "ferma" : "avvia" }).then(drawPortal);
+$("popup-off").onclick = () => act("/api/schede/togli").then(drawPortal);
+$("portal-off").onclick = () => act("/api/portale/onda", {});
+
 refresh();
 setInterval(refresh, 500);
+drawPortal();
+setInterval(drawPortal, 3000);
 if (!PANEL || PANEL === "gioco") requestAnimationFrame(drawSimulated);

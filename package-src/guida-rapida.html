@@ -108,7 +108,7 @@
   <tr><td>Rivedere un fatto</td><td><b>Clic sul mark</b>, nel pannello Mark o sulla linea del tempo. Gli ultimi arrivati sono evidenziati, quelli già visti più tenui. Tasto <kbd>R</kbd>: l'ultimo mark</td></tr>
   <tr><td>Chiudere il replay prima</td><td><b>Torna in diretta</b> o <kbd>Esc</kbd>. Altrimenti finisce da solo dopo la durata scelta</td></tr>
   <tr><td>Lasciare fare tutto alla regia</td><td>Replay su <b>Automatici</b>: partono da soli quelli importanti, con una pausa tra l'uno e l'altro</td></tr>
-  <tr><td>Cambiare tipo di camera</td><td>Bordo pista, TV a bordo, abitacolo, muso, insegui</td></tr>
+  <tr><td>Cambiare tipo di camera</td><td>Bordo pista, abitacolo, muso, insegui</td></tr>
   <tr><td>Accendere o spegnere una grafica</td><td>Il suo pulsante in «Grafiche nel gioco». Accenderne una spegne da sola quelle che si sovrapporrebbero</td></tr>
   <tr><td>Togliere tutte le grafiche</td><td><b>Spente</b>; con <b>Accese</b> tornano quelle di prima</td></tr>
   <tr><td>Testi, classi, pagine della torre</td><td>Link <b>pannello di rFactor 2</b> sotto i pulsanti delle grafiche</td></tr>
@@ -119,6 +119,28 @@
   <tr><td>Finire</td><td><b>Chiudi la regia</b>, o la X del pannello Comandi. La regia chiede se rimettere il gioco come era prima o lasciarlo in finestra</td></tr>
 </table>
 <p>Colori dei mark: arancio contatto, giallo uscita di pista, ambra testacoda, azzurro sorpasso, viola nuovo leader, rosso ritiro, verde arrivo. Una ⌛ vuol dire che il mark ha più di 3 minuti: il gioco potrebbe non averlo più nel replay.</p>
+
+<h2>Schermate del Portale piloti</h2>
+<p>La regia legge ogni 3 minuti i dati pubblici del sito dei piloti e li mostra in schermate MDS: <b>prossimi eventi</b>, <b>classifica</b> di una competizione, <b>classifiche piloti</b> (DR, SR, TA), <b>prima della gara</b>, <b>risultati</b> con il podio, <b>riepilogo</b> della stagione. Se il sito non risponde restano i dati dell'ultima lettura. L'indirizzo è <code>portal_url</code> in <code>config.json</code> (vuoto = spento).</p>
+<ol class="steps">
+  <li><b class="t">Una fonte sola in OBS</b>Fonti &gt; + &gt; <b>Browser</b>, indirizzo <code>http://127.0.0.1:8097/schermo</code>, 1920×1080, sopra «Cattura gioco». È trasparente finché non mandi in onda qualcosa.</li>
+  <li><b class="t">Dal pannello Comandi</b>Riquadro <b>Portale</b>: stato della lettura, le <b>scalette</b> (un clic = in onda a rotazione), <b>Togli</b> e <b>Apri il pannello schermate</b>.</li>
+  <li><b class="t">Il pannello schermate</b><code>http://127.0.0.1:8097/portale</code>, anche su un secondo schermo: elenco delle schermate generato dai dati, anteprima, <b>In onda</b>, contenuto (righe, tipi di evento, avatar, team) e <b>scalette</b> con la durata di ogni schermata. Le scelte restano al riavvio.</li>
+  <li><b class="t">Nel sipario</b>Quando scende scorre la scaletta scelta per il sipario (all'inizio «Pre-diretta»).</li>
+</ol>
+<p>Per fonti separate: <code>/schermo/prossimi</code>, <code>/schermo/classifica?id=…</code>, <code>/schermo/piloti?id=dr</code>, <code>/schermo/evento?id=…</code>, <code>/schermo/risultati?id=…</code>, <code>/schermo/riepilogo</code>.</p>
+
+<h2>Impostazioni, pop-up e conto alla rovescia</h2>
+<p>Tutto si configura da <code>http://127.0.0.1:8097/impostazioni</code> (pulsante <b>Impostazioni</b> nel riquadro Portale), senza aprire file:</p>
+<table>
+  <tr><th>Scheda</th><th>Cosa si sceglie</th></tr>
+  <tr><td>Generali</td><td>Tutte le voci di <code>config.json</code>. Quelle con «serve riavviare la regia» valgono dal prossimo avvio</td></tr>
+  <tr><td>Transizioni</td><td>Durata (0,3 – 2 s o a mano) e tipo: tendina del replay nel gioco (almeno 0,7 s), sipario, schermo, logo, conto alla rovescia, pop-up</td></tr>
+  <tr><td>Conto alla rovescia</td><td>Durata, testi e posizione; <b>Avvia</b>, <b>Pausa</b>, <b>Ferma</b> (anche dal pannello Comandi)</td></tr>
+  <tr><td>Pop-up</td><td>Schede sponsor, prossimo evento, funzioni del portale, canale: <b>Manda ora</b>, <b>Togli</b>, rotazione ogni N minuti; uno alla volta, gli altri in coda</td></tr>
+  <tr><td>Grafiche</td><td>Immagini PNG, JPG o WebP fino a 5 MB: a schermo intero, logo in un angolo, nei pop-up</td></tr>
+</table>
+<p>Tutto compare nella fonte <code>/schermo</code>. Per fonti separate in OBS: <code>/popup</code> e <code>/countdown</code>, 1920×1080.</p>
 
 <h2>Grafiche MDS</h2>
 <p>Sono le grafiche di rFactor 2 con logo e colore MDS, nella cartella <code>overlays\MDS</code> del gioco. Nome della serie, titoli della presentazione, telecronisti: si cambiano in <code>overlays\MDS\config.json</code> (le voci con scritto «DA COMPILARE»). Il logo è <code>overlays\MDS\images\logo-mds.png</code>. Guida completa: docs.studio-397.com, pagina «Broadcast Overlays».</p>
@@ -141,6 +163,7 @@
 <h2>Se qualcosa non va</h2>
 <table>
   <tr><th>Cosa vedi</th><th>Cosa fare</th></tr>
+  <tr><td>Grafiche doppie, o «HTTP ERROR 404» sopra il gioco</td><td>In OBS c'è una fonte Browser con le grafiche di rFactor 2 (indirizzo con <code>5397</code>): nascondila o eliminala. Le grafiche arrivano già dentro «Cattura gioco». La regia lo segnala all'avvio</td></tr>
   <tr><td>Spia <b>Gioco</b> rossa</td><td>Il gioco non è aperto o non sei ancora entrato nel server</td></tr>
   <tr><td>«Il programma non risponde»</td><td>La regia si è chiusa: rilancia <code>avvia.bat</code>. Il motivo è in <code>regia.log</code> (cartella <code>%LOCALAPPDATA%\MDS-Regia</code>)</td></tr>
   <tr><td>Il gioco non parte da solo</td><td>Avvialo da Steam: la regia lo sistema tra i pannelli appena compare</td></tr>

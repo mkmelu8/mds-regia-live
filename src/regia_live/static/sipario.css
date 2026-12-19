@@ -6,13 +6,16 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   gap: 1.2vh; text-align: center; color: #fff;
   font-family: Bahnschrift, "Segoe UI", sans-serif;
   background: radial-gradient(ellipse at 50% 40%, #1C2027 0%, #0D0F13 70%);
-  opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform .6s ease;
+  visibility: hidden;
 }
-#curtain.down { opacity: 1; transform: none; }
+#curtain.down, #curtain.leaving { visibility: visible; }
+#card { display: grid; justify-items: center; gap: 1.2vh; }
+#card[hidden] { display: none; }
+#slide:empty { display: none; }
 .band { position: absolute; left: 0; right: 0; top: 0; height: 1.1vh; background: var(--accent); }
-img { height: 22vh; margin-bottom: 2vh; filter: drop-shadow(0 .6vh 1.6vh rgba(0,0,0,.6)); }
+#card img { height: 22vh; margin-bottom: 2vh; filter: drop-shadow(0 .6vh 1.6vh rgba(0,0,0,.6)); }
 #kicker { margin: 0; font-size: 2.6vh; letter-spacing: .4em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-h1 { margin: 0; font-size: 9vh; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-weight: 700; }
+#card h1 { margin: 0; font-size: 9vh; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-weight: 700; }
 #sub { margin: 0; font-size: 3.2vh; color: #A3ACB9; letter-spacing: .12em; text-transform: uppercase; }
 .bar { width: 34vw; height: .5vh; margin-top: 4vh; background: #2B313B; overflow: hidden; }
 .bar span { display: block; width: 30%; height: 100%; background: var(--accent); animation: run 1.6s ease-in-out infinite; }

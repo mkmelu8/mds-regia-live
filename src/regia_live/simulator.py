@@ -195,6 +195,10 @@ class FakeGame:
     def overlays_custom(self) -> str | None:
         return None
 
+    def graphic_data(self, key: str) -> str | None:
+        self.commands.append(f"data {key}")
+        return "RACE1" if key == "sessionResults" else None
+
     def overlays_write(self, state: dict[str, Any]) -> None:
         self.overlays = state
         self.commands.append("graphics")

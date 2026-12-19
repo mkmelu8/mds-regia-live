@@ -20,7 +20,10 @@ from .desktop import Desktop, tell
 from .director import Director
 from .game import GameLink
 from .keys import press_ctrl_a
+from .portal import Portal
+from .screens import Choices
 from .simulator import FakeGame
+from .studio import Studio
 
 PANELS = ("mark", "piloti", "comandi")
 
@@ -100,6 +103,9 @@ def launch_game() -> str:
 def start_game(config, folder) -> str:
     if gioco.game_running():
         return "rFactor 2 era già aperto: impostazioni non cambiate."
+    doubled = obs.doubled_graphics(obs.config_folder())
+    if doubled:
+        tell(obs.doubled_warning(doubled))
     return " ".join(filter(None, (set_up_game(config, folder), launch_game())))
 
 
@@ -135,6 +141,10 @@ def start_with_obs(config, folder, show) -> None:
             show(" ".join(notes))
             obs.launch(exe)
             time.sleep(config.obs_wait_s)
+    doubled = obs.doubled_graphics(obs.config_folder())
+    if doubled:
+        notes.append("Grafiche doppie in OBS: " + ", ".join(doubled) + ".")
+        tell(obs.doubled_warning(doubled))
     plugin = gioco.game_folder(config.game_folder) / "Bin64" / "Plugins" / gioco.PLUGIN_DLL
     if not plugin.is_file():
         tell("Il plugin rF2autocam non è installato: la camera automatica non funzionerà.\n"
@@ -213,7 +223,14 @@ def main() -> None:
             threading.Thread(
                 target=start_with_obs, args=(config, folder, show), name="avvio", daemon=True
             ).start()
-    server.config.app = create_app(config, director, fake, desktop)
+    portal = Portal(config.portal_url, folder, config.portal_every_s, config.portal_timeout_s)
+    portal.start()
+    def game_dir():
+        return None if args.simulate else gioco.game_folder(config.game_folder)
+
+    server.config.app = create_app(
+        config, director, fake, desktop, portal, Choices(folder), Studio(folder), folder, game_dir
+    )
     restorer = None
     if not args.simulate:
         restorer = Restorer(folder)

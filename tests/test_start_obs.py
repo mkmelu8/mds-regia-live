@@ -14,6 +14,7 @@ def test_the_start_goes_in_order_and_asks_only_when_something_is_wrong(tmp_path,
     monkeypatch.setattr(start.obs, "find", lambda _p: Path("obs64.exe"))
     monkeypatch.setattr(start.obs, "add_docks", lambda *_: steps.append("pannelli") or "aggiunti")
     monkeypatch.setattr(start.obs, "launch", lambda _e: steps.append("obs"))
+    monkeypatch.setattr(start.obs, "doubled_graphics", lambda _f: [])
     monkeypatch.setattr(start.time, "sleep", lambda s: steps.append(f"attesa {s}"))
     monkeypatch.setattr(start, "tell", lambda text: steps.append("domanda"))
     monkeypatch.setattr(start.gioco, "launch", lambda: steps.append("gioco"))

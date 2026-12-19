@@ -56,3 +56,33 @@ def test_the_settings_file_follows_the_obs_version(tmp_path):
     assert obs.settings_file(tmp_path).name == "global.ini"
     (tmp_path / "global.ini").write_text(f"[General]\nLastVersion={(32 << 24) | (1 << 16)}\n")
     assert obs.settings_file(tmp_path).name == "user.ini"
+
+
+def _collection(folder, name, sources):
+    scenes = folder / "basic" / "scenes"
+    scenes.mkdir(parents=True, exist_ok=True)
+    (scenes / f"{name}.json").write_text(json.dumps({"name": name, "sources": sources}), "utf-8")
+
+
+def _scene(*items):
+    return {"id": "scene", "name": "Diretta", "settings": {"items": list(items)}}
+
+
+def test_a_shown_browser_source_with_the_game_graphics_is_found(tmp_path):
+    browser = {"id": "browser_source", "name": "Grafiche rF2",
+               "settings": {"url": "http://localhost:5397/overlays/overlays.html"}}
+    curtain = {"id": "browser_source", "name": "Sipario",
+               "settings": {"url": "http://127.0.0.1:8097/sipario"}}
+    _collection(tmp_path, "Gara", [browser, curtain, _scene(
+        {"name": "Grafiche rF2", "visible": True}, {"name": "Sipario", "visible": True})])
+    assert obs.doubled_graphics(tmp_path) == ["«Grafiche rF2» (raccolta «Gara»)"]
+    assert "Cattura gioco" in obs.doubled_warning(obs.doubled_graphics(tmp_path))
+
+
+def test_a_hidden_or_unused_source_is_left_alone(tmp_path):
+    browser = {"id": "browser_source", "name": "Grafiche rF2",
+               "settings": {"url": "http://127.0.0.1:5397/overlays/overlays.html"}}
+    _collection(tmp_path, "Gara", [browser, _scene({"name": "Grafiche rF2", "visible": False})])
+    _collection(tmp_path, "Prove", [browser, _scene()])
+    (tmp_path / "basic" / "scenes" / "rotta.json").write_text("{", "utf-8")
+    assert obs.doubled_graphics(tmp_path) == []

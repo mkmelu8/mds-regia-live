@@ -116,6 +116,57 @@ def add_docks(path: Path, wanted: list[tuple[str, str]], stamp: str) -> str:
     return "Pannelli della regia aggiunti in OBS."
 
 
+def _game_graphics(settings: dict) -> bool:
+    """A browser source showing rFactor 2's own graphics page (port 5397, or its file)."""
+    url = str(settings.get("url") or "").lower()
+    if ":5397" in url and "overlay" in url:
+        return True
+    local = str(settings.get("local_file") or "").lower().replace("\\", "/")
+    return bool(settings.get("is_local_file")) and "rfactor 2" in local and "overlay" in local
+
+
+def doubled_graphics(folder: Path) -> list[str]:
+    """Browser sources, shown in some scene, that draw rFactor 2's graphics a second time.
+
+    With the regia the game draws its graphics in its own picture, which "Cattura gioco" takes:
+    such a source puts every graphic on screen twice, a few milliseconds apart, and shows
+    "HTTP ERROR 404" when it loads before the game. Read only: OBS's scenes are never changed.
+    Scene collections are the JSON files in basic\\scenes (OBS 30 and 31).
+    """
+    found = []
+    for path in sorted((folder / "basic" / "scenes").glob("*.json")):
+        try:
+            data = json.loads(path.read_text("utf-8-sig"))
+            sources = [s for s in data.get("sources", []) if isinstance(s, dict)]
+        except (OSError, ValueError, AttributeError):
+            continue
+        suspects = {
+            s.get("name")
+            for s in sources
+            if s.get("id") == "browser_source" and _game_graphics(s.get("settings") or {})
+        }
+        shown = {
+            item.get("name")
+            for s in sources
+            if s.get("id") in ("scene", "group")
+            for item in (s.get("settings") or {}).get("items", [])
+            if isinstance(item, dict) and item.get("visible", True)
+        }
+        collection = data.get("name") or path.stem
+        found += [f"«{name}» (raccolta «{collection}»)" for name in sorted(suspects & shown)]
+    return found
+
+
+def doubled_warning(found: list[str]) -> str:
+    return (
+        "In OBS c'è una fonte Browser con le grafiche di rFactor 2: "
+        + ", ".join(found)
+        + ".\nLe grafiche arrivano già dentro «Cattura gioco»: con quella fonte si vedono doppie"
+        " e a volte compare «HTTP ERROR 404».\nNascondila (occhio) o eliminala dalla scena,"
+        " poi premi OK."
+    )
+
+
 def config_folder() -> Path:
     return Path(os.environ.get("APPDATA") or Path.home()) / "obs-studio"
 

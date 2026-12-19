@@ -30,7 +30,7 @@ FILES = {
     DLL: Path("Bin64") / "Plugins",
     INI: Path("UserData") / "player",
 }
-# Where the files are in the package: the DLL of the author (only in a private package), our settings.
+# Where the files are in the package: the author's DLL (only in a private package), our settings.
 DLL_FOLDER = "plugin-rF2autocam"
 INI_FOLDER = "impostazioni-camere"
 # The release page of the author on the Studio 397 forum (2015): the download is linked there.
@@ -86,7 +86,8 @@ def install(package: Path, game: Path, stamp: str) -> list[str]:
     if files[DLL] is not None:
         done += _copy(files[DLL], game, DLL, stamp)
     elif (game / FILES[DLL] / DLL).is_file():
-        done.append(f"Plugin delle camere già installato: {game / FILES[DLL] / DLL} (lasciato com'è).")
+        here = game / FILES[DLL] / DLL
+        done.append(f"Plugin delle camere già installato: {here} (lasciato com'è).")
     else:
         done += [
             "ATTENZIONE: il plugin delle camere rF2autocam non è nel pacchetto (non è nostro).",

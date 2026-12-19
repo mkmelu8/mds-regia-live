@@ -137,3 +137,47 @@ MODALITA' OBS (una finestra sola: OBS)
 3. Per spegnere il programma: "Chiudi la regia" nel pannello Comandi.
    Se i pannelli sono bianchi, il programma non e' avviato.
 
+
+
+SCHERMATE DEL PORTALE PILOTI IN OBS
+-----------------------------------
+La regia legge ogni 3 minuti i dati pubblici del sito dei piloti (prossimi eventi,
+classifiche, risultati) e li mostra in schermate con la grafica MDS. L'indirizzo è
+portal_url in config.json (cartella dei dati); vuoto = funzione spenta. Se il sito non
+risponde restano i dati dell'ultima lettura, con l'ora.
+1. In OBS, una volta sola: Fonti > + > Browser, indirizzo
+     http://127.0.0.1:8097/schermo
+   larghezza 1920, altezza 1080, sopra «Cattura gioco». È trasparente finché non mandi
+   in onda qualcosa.
+2. Pannello COMANDI, riquadro PORTALE: stato della lettura, le scalette (un clic = in
+   onda in rotazione, un altro clic = via), TOGLI, e «Apri il pannello schermate».
+3. Il pannello schermate (http://127.0.0.1:8097/portale, anche su un secondo schermo):
+   - a sinistra tutte le schermate che i dati permettono: prossimi eventi, ogni evento,
+     ogni competizione, classifiche piloti DR/SR/TA, risultati, riepilogo;
+   - al centro l'anteprima, IN ONDA, e il contenuto: righe, tipi di evento, avatar, team;
+   - a destra le SCALETTE: liste di schermate con i secondi di ognuna (Nuova, nome,
+     frecce, X, Elimina), IN ONDA IN ROTAZIONE, e quale scaletta usa il sipario.
+   Le scelte restano in scelte.json nella cartella dei dati.
+4. Il sipario, quando scende, scorre la sua scaletta (all'inizio «Pre-diretta»).
+Per una fonte fissa per schermata: /schermo/prossimi, /schermo/riepilogo,
+/schermo/classifica?id=N, /schermo/piloti?id=dr, /schermo/evento?id=N,
+/schermo/risultati?id=N (l'indirizzo esatto è sotto l'anteprima nel pannello schermate).
+
+
+IMPOSTAZIONI, POP-UP, CONTO ALLA ROVESCIA, GRAFICHE
+---------------------------------------------------
+Pagina  http://127.0.0.1:8097/impostazioni  (pulsante «Impostazioni» nel riquadro
+PORTALE del pannello Comandi e in alto nel pannello schermate). Cinque schede:
+- GENERALI: tutte le voci di config.json, con i limiti. Si salvano subito; quelle con
+  «serve riavviare la regia» valgono dal prossimo avvio.
+- TRANSIZIONI: durata (0,3 - 2 s o a mano) e tipo di ogni animazione: tendina del replay
+  nel gioco (almeno 0,7 s: salvandola la regia riscrive le grafiche MDS del gioco, con una
+  copia di sicurezza), sipario, schermo, logo, conto alla rovescia, pop-up.
+- CONTO ALLA ROVESCIA: durata, testi, posizione; AVVIA, PAUSA, FERMA. Si vede su /schermo,
+  o da solo con una fonte Browser  http://127.0.0.1:8097/countdown
+- POP-UP: schede sponsor, prossimo evento (dal sito), funzioni del portale, canale.
+  MANDA ORA, TOGLI, DUPLICA, rotazione automatica ogni N minuti. Uno alla volta, gli altri
+  in coda. Si vedono su /schermo, o da soli con  http://127.0.0.1:8097/popup
+- GRAFICHE: carica immagini PNG, JPG o WebP (fino a 5 MB): a schermo intero, come logo in
+  un angolo, o nei pop-up. Restano nella cartella dei dati, in «immagini».
+Tutto resta nei file della cartella dei dati (grafiche.json, scelte.json, config.json).

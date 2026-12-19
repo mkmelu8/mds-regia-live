@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <title>Regia · Sipario</title>
 <link rel="stylesheet" href="/static/sipario.css">
+<link rel="stylesheet" href="/static/schermo.css">
+<script src="/static/transizioni.js" defer></script>
+<script src="/static/schermo-render.js" defer></script>
 <script src="/static/sipario.js" defer></script>
 </head>
 <!-- For OBS: a browser source 1920x1080 over the game. See-through while the game is on air;
-     the curtain comes down when the session changes (or by hand from the controls panel). -->
+     the curtain comes down when the session changes (or by hand from the controls panel).
+     While it is down it plays the running order chosen for it in /portale, if there is data. -->
 <body>
 <div id="curtain" aria-live="polite">
   <div class="band"></div>
-  <img src="/static/logo-mds.png" alt="MDS">
-  <p id="kicker"></p>
-  <h1 id="title"></h1>
-  <p id="sub"></p>
-  <div class="bar"><span></span></div>
+  <div id="card">
+    <img src="/static/logo-mds.png" alt="MDS">
+    <p id="kicker"></p>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+    <div class="bar"><span></span></div>
+  </div>
+  <div id="slide"></div>
 </div>
 </body>
 </html>

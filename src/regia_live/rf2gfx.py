@@ -68,10 +68,11 @@ IN_GAME = "ingameOverlay"
 REPLAY = "replayTransition"
 PAUSE_S = 1.0  # the panel lets a graphic slide out before the next one slides in
 # The replay wipe covers the cut: jump back in time, or back to live, once it covers the screen.
-# Timed on the MDS wipe in package/overlay-MDS/custom.css (3 s in, 2 s out), plus up to half a
-# second before the game notices the change (it reads the graphics' state every 500 ms).
-WIPE_S = 1.2
-LIVE_WIPE_S = 0.9
+# Timed on the MDS wipe in package/overlay-MDS/custom.css (0.8 s each way, screen covered from 0.1 s
+# to 0.7 s), plus up to half a second before the game notices the change (it reads the graphics'
+# state every 500 ms): a cut at 0.6 s falls under the wipe either way. DA VERIFICARE in game.
+WIPE_S = 0.6
+LIVE_WIPE_S = 0.6
 
 
 def defaults() -> dict[str, Any]:

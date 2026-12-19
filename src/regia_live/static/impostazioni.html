@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regia · Impostazioni</title>
+<link rel="stylesheet" href="/static/portale.css">
+<script src="/static/impostazioni.js" defer></script>
+</head>
+<!-- Everything that can be set in the regia, without opening config.json: general settings,
+     transitions, countdown, pop-ups, extra pictures. Saved in the regia's data folder. -->
+<body class="settings">
+<header>
+  <h1>Impostazioni <small>regia live</small></h1>
+  <nav class="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" data-tab="generali">Generali</button>
+    <button role="tab" data-tab="transizioni">Transizioni</button>
+    <button role="tab" data-tab="conto">Conto alla rovescia</button>
+    <button role="tab" data-tab="popup">Pop-up</button>
+    <button role="tab" data-tab="grafiche">Grafiche</button>
+  </nav>
+  <a class="button" href="/portale">Schermate del portale</a>
+</header>
+<p id="error" role="alert" hidden></p>
+<p id="note" class="note" hidden></p>
+
+<main class="one">
+  <section id="tab-generali" role="tabpanel" hidden>
+    <h2>Generali <small id="folder"></small></h2>
+    <p class="hint">Si salvano in config.json nella cartella dei dati. Quelle con «serve riavviare la regia» valgono dal prossimo avvio.</p>
+    <form id="general"></form>
+  </section>
+
+  <section id="tab-transizioni" role="tabpanel" hidden>
+    <h2>Transizioni</h2>
+    <p class="hint">Le pagine di OBS (sipario, schermo, pop-up) le leggono da qui. «Taglio» = senza animazione.</p>
+    <div id="transitions"></div>
+  </section>
+
+  <section id="tab-conto" role="tabpanel" hidden>
+    <h2>Conto alla rovescia <small id="cd-state"></small></h2>
+    <p class="hint">Su <code>/schermo</code> e da solo su <code>/countdown</code>, sopra il gioco.</p>
+    <div class="row">
+      <button id="cd-start" class="primary">Avvia</button>
+      <button id="cd-pause">Pausa</button>
+      <button id="cd-stop">Ferma</button>
+    </div>
+    <form id="countdown" class="grid-form">
+      <label class="field">Durata (minuti) <input name="minutes" type="number" min="0" max="240"></label>
+      <label class="field">e secondi <input name="secs" type="number" min="0" max="59"></label>
+      <label class="field">Testo sopra <input name="title" maxlength="60"></label>
+      <label class="field">Testo alla fine <input name="end_text" maxlength="40"></label>
+      <label class="field">Posizione <select name="position"></select></label>
+      <label class="field">A zero resta (secondi, 0 = finché non lo fermi) <input name="hide_after_s" type="number" min="0" max="600"></label>
+      <label class="check"><input name="game" type="checkbox"> Scrivi la durata anche nel conto alla rovescia del gioco (grafiche MDS)</label>
+      <div class="row"><button class="primary" type="submit">Salva</button></div>
+    </form>
+  </section>
+
+  <section id="tab-popup" role="tabpanel" hidden>
+    <h2>Pop-up <small id="pop-state"></small></h2>
+    <p class="hint">Uno alla volta su <code>/schermo</code> e su <code>/popup</code>; gli altri aspettano in coda.</p>
+    <div class="row">
+      <button id="pop-clear">Togli</button>
+      <button id="card-new">Nuova scheda</button>
+    </div>
+    <div class="split">
+      <ul id="cards" class="list"></ul>
+      <form id="card" class="grid-form" hidden></form>
+    </div>
+    <h3>Rotazione automatica</h3>
+    <form id="rotation" class="grid-form">
+      <label class="check"><input name="enabled" type="checkbox"> Accesa</label>
+      <label class="field">Ogni (minuti) <input name="every_min" type="number" min="1" max="180"></label>
+      <fieldset class="wide"><legend>Schede in rotazione, in quest'ordine</legend><div id="rot-cards"></div></fieldset>
+    </form>
+  </section>
+
+  <section id="tab-grafiche" role="tabpanel" hidden>
+    <h2>Grafiche <small id="gfx-state"></small></h2>
+    <p class="hint">PNG, JPG o WebP, anche trasparenti, fino a <span id="max-mb"></span> MB. Restano nella cartella dei dati, in «immagini».</p>
+    <div class="row">
+      <label class="button">Carica un'immagine<input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+      <button id="pic-off">Togli lo schermo intero</button>
+      <button id="bug-off">Togli il logo</button>
+      <label class="inline">Angolo <select id="bug-corner"></select></label>
+      <label class="inline">Misura <input id="bug-size" type="number" min="4" max="40" value="12"> %</label>
+    </div>
+    <ul id="images" class="gallery"></ul>
+  </section>
+</main>
+</body>
+</html>

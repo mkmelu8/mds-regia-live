@@ -178,3 +178,17 @@ def test_the_curtain_by_hand_stays_until_lifted_and_can_be_switched_off():
     rig.game.trigger("session")
     rig.wait(12)
     assert rig.director.curtain is None
+
+
+def test_grid_standings_and_results_get_their_list_before_they_show():
+    rig = Rig()
+    rig.director.gfx.adopt(None)
+    rig.game.commands.clear()
+    rig.run(rig.director.graphic("sessionResults"))
+    assert rig.game.commands.index("data sessionResults") < rig.game.commands.index("graphics")
+    assert rig.director.gfx.state["sessionResults"]["settings"]["selectedSession"] == "RACE1"
+    rig.game.commands.clear()
+    rig.run(rig.director.graphic("sessionResults"))  # turning it off needs no list
+    assert "data sessionResults" not in rig.game.commands
+    rig.run(rig.director.graphic("startingOrder"))
+    assert "data startingOrder" in rig.game.commands

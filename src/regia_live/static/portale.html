@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regia · Portale piloti</title>
+<link rel="stylesheet" href="/static/portale.css">
+<script src="/static/portale.js" defer></script>
+</head>
+<!-- The page that composes the OBS screens from the drivers' site: pick a screen, set what it
+     shows, put it on air on /schermo, build the running orders ("scalette"). Every choice is
+     saved in scelte.json in the regia's data folder. -->
+<body>
+<header>
+  <h1>Portale piloti <small>schermate per OBS</small></h1>
+  <p id="status"></p>
+  <p id="onair" hidden></p>
+  <button id="refresh" title="Rilegge adesso i dati dal Portale piloti">Aggiorna ora</button>
+  <button id="off" title="Toglie la schermata da /schermo">Togli</button>
+  <a class="button" href="/impostazioni">Impostazioni</a>
+</header>
+<p id="error" role="alert" hidden></p>
+
+<main>
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">Schermate</h2>
+    <p class="hint">Nascono dai dati del sito. Clic: anteprima e contenuto.</p>
+    <div id="screens"></div>
+  </section>
+
+  <section aria-labelledby="h-preview">
+    <h2 id="h-preview">Anteprima <small id="preview-name"></small></h2>
+    <div id="preview-box"><iframe id="preview" title="Anteprima della schermata" tabindex="-1"></iframe></div>
+    <div class="row">
+      <button id="go" class="primary">In onda</button>
+      <button id="add" title="Aggiunge la schermata in fondo alla scaletta scelta a destra">Aggiungi alla scaletta</button>
+    </div>
+    <p class="hint">Sorgente fissa in OBS: <code id="address"></code></p>
+    <form id="options" aria-label="Contenuto della schermata"></form>
+  </section>
+
+  <section aria-labelledby="h-lineups">
+    <h2 id="h-lineups">Scalette</h2>
+    <div class="row">
+      <select id="lineup" aria-label="Scaletta"></select>
+      <button id="new" title="Nuova scaletta vuota">Nuova</button>
+      <button id="delete" title="Elimina la scaletta">Elimina</button>
+    </div>
+    <label class="field">Nome <input id="lineup-name" maxlength="40"></label>
+    <ol id="items"></ol>
+    <div class="row">
+      <button id="play" class="primary" title="Su /schermo, una schermata dopo l'altra">In onda in rotazione</button>
+    </div>
+    <label class="field">Nel sipario <select id="curtain-lineup"></select></label>
+    <p class="hint">Il sipario (<code>/sipario</code>) scorre questa scaletta quando scende; «Cartello del sipario» è il logo con il titolo.</p>
+  </section>
+</main>
+</body>
+</html>
