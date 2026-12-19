@@ -1,0 +1,77 @@
+/* Grafiche MDS: regole CSS in piu' rispetto alle grafiche di rFactor 2.
+   Il gioco carica questo file dopo i suoi stili (overlays.html), quindi queste regole vincono.
+   Colori e logo delle altre grafiche stanno in config.json.
+
+   Transizione del replay ("Show replay"), piu' corta e con il logo MDS sopra la scritta REPLAY.
+   Originale del gioco: 7 s all'andata, 5 s al ritorno (src/components/replaytransitionoverlay).
+   Qui: 3 s all'andata, 2 s al ritorno. Schermo coperto all'andata tra 0,45 s e 2,1 s: la regia
+   salta indietro a 1,2 s (WIPE_S in rf2gfx.py), con margine per il ritardo del gioco, che legge
+   lo stato delle grafiche ogni mezzo secondo. Se cambiano questi tempi, va cambiato anche WIPE_S. */
+
+@keyframes mds-cover {
+    0%   { background: transparent; }
+    15%  { background: var(--replay-transition-background-color); }
+    70%  { background: var(--replay-transition-background-color); }
+    85%  { background: transparent; }
+    100% { background: transparent; }
+}
+
+@keyframes mds-show {
+    0%   { opacity: 0; filter: blur(20px); transform: scale(.92); }
+    15%  { opacity: 1; filter: blur(0.01px); transform: scale(1); }
+    62%  { opacity: 1; filter: blur(0.01px); transform: scale(1); }
+    78%  { opacity: 0; filter: blur(20px); transform: scale(1.04); }
+    100% { opacity: 0; }
+}
+
+.Container {
+    animation-name: mds-cover;
+    animation-duration: 3s;
+    animation-delay: 0s;
+    animation-fill-mode: both;
+}
+
+/* REPLAY: lettere vicine, tutte insieme invece che una dopo l'altra, sotto il centro */
+.Replay {
+    top: 9em;
+}
+
+.ReplayLetter,
+.Replay > div:nth-child(n) {
+    animation-name: mds-show;
+    animation-duration: 3s;
+    animation-delay: 0s;
+    animation-fill-mode: both;
+    margin-left: -0.35em;
+}
+
+/* Logo MDS sopra la scritta, direttamente sul rosso: un'ombra morbida ne stacca il contorno */
+@keyframes mds-logo {
+    0%   { opacity: 0; filter: blur(20px) drop-shadow(0 0 1.2em rgba(0, 0, 0, .55)); transform: scale(.92); }
+    15%  { opacity: 1; filter: blur(0.01px) drop-shadow(0 0 1.2em rgba(0, 0, 0, .55)); transform: scale(1); }
+    62%  { opacity: 1; filter: blur(0.01px) drop-shadow(0 0 1.2em rgba(0, 0, 0, .55)); transform: scale(1); }
+    78%  { opacity: 0; filter: blur(20px) drop-shadow(0 0 1.2em rgba(0, 0, 0, .55)); transform: scale(1.04); }
+    100% { opacity: 0; }
+}
+
+.Container::before {
+    content: "";
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 15em;
+    height: 15em;
+    margin: -15.5em 0 0 -7.5em;
+    background: url("images/logo-mds.png") center / contain no-repeat;
+    animation: mds-logo 3s 0s both;
+}
+
+/* Ritorno in diretta: 2 s, solo il logo (la scritta REPLAY qui il gioco la nasconde) */
+.Container.go-to-live {
+    animation-duration: 2s;
+}
+
+.Container.go-to-live::before {
+    animation-duration: 2s;
+    margin-top: -7.5em;
+}

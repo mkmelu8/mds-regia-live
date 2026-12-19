@@ -1,0 +1,308 @@
+{
+ "selectedCustomOverlay": null,
+ "carClass": "Mixed",
+ "entryDataField": {
+  "selected": "carNumber"
+ },
+ "sessionInfo": {
+  "name": "Timing",
+  "key": "sessionInfo",
+  "visible": false,
+  "settings": {
+   "code80": {
+    "enabled": false
+   },
+   "safetyCar": {
+    "enabled": false
+   }
+  },
+  "disableOverlays": [
+   "midraceResults",
+   "sessionResults",
+   "startingOrder"
+  ]
+ },
+ "broll": {
+  "name": "B-roll",
+  "key": "broll",
+  "visible": false,
+  "settings": {
+   "autoTogglingIsEnabled": false
+  },
+  "disallowAutomaticDisabling": true
+ },
+ "countdown": {
+  "name": "Countdown",
+  "key": "countdown",
+  "visible": false,
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "driverInfo": {
+  "name": "Driver box",
+  "key": "driverInfo",
+  "visible": false,
+  "settings": {
+   "showCarData": false,
+   "entryInfo": "driverAndTeam"
+  },
+  "disableOverlays": [
+   "extendedBattleBox",
+   "midraceResults",
+   "sessionResults",
+   "battleBox",
+   "qualifyingBox",
+   "startingOrder"
+  ]
+ },
+ "battleBox": {
+  "name": "1v1 battle",
+  "key": "battleBox",
+  "visible": false,
+  "settings": {
+   "optionalData": "default"
+  },
+  "disableOverlays": [
+   "extendedBattleBox",
+   "midraceResults",
+   "sessionResults",
+   "driverInfo",
+   "qualifyingBox",
+   "startingOrder"
+  ]
+ },
+ "eventSlide": {
+  "name": "Event",
+  "key": "eventSlide",
+  "visible": false,
+  "settings": {
+   "showCustomData": false
+  },
+  "disableOverlays": {
+   "group": "all",
+   "except": [
+    "introSlide"
+   ]
+  }
+ },
+ "extendedBattleBox": {
+  "name": "Extended battle",
+  "key": "extendedBattleBox",
+  "visible": false,
+  "disableOverlays": {
+   "group": "all",
+   "except": [
+    "raceUpdateBox",
+    "standingsTicker",
+    "sessionInfo",
+    "standingsTower"
+   ]
+  }
+ },
+ "ingameOverlay": {
+  "name": "In-game overlay",
+  "key": "ingameOverlay",
+  "visible": false,
+  "disallowAutomaticDisabling": true,
+  "disableOverlays": []
+ },
+ "ingamePanels": {
+  "name": "In-game panels",
+  "key": "ingamePanels",
+  "visible": true,
+  "disallowAutomaticDisabling": true,
+  "disableOverlays": []
+ },
+ "inraceSeasonStandings": {
+  "name": "In-race season standings",
+  "key": "inraceSeasonStandings",
+  "visible": false,
+  "settings": {
+   "selectedCarClass": "Mixed",
+   "page": 1
+  },
+  "disableOverlays": {
+   "group": "all",
+   "except": [
+    "standingsTicker",
+    "sessionInfo",
+    "standingsTower"
+   ]
+  }
+ },
+ "introSlide": {
+  "name": "Intro",
+  "key": "introSlide",
+  "visible": false,
+  "disableOverlays": {
+   "group": "all",
+   "except": [
+    "eventSlide"
+   ]
+  }
+ },
+ "qualifyingBox": {
+  "name": "Qualifying",
+  "key": "qualifyingBox",
+  "visible": false,
+  "disableOverlays": [
+   "extendedBattleBox",
+   "midraceResults",
+   "sessionResults",
+   "battleBox",
+   "driverInfo",
+   "startingOrder"
+  ]
+ },
+ "raceUpdateBox": {
+  "name": "Race update box",
+  "key": "raceUpdateBox",
+  "visible": false
+ },
+ "refreshOverlaysPage": {
+  "name": "Refresh overlays page",
+  "key": "refreshOverlaysPage",
+  "visible": false,
+  "disallowAutomaticDisabling": true,
+  "disableOverlays": []
+ },
+ "scheduleSlide": {
+  "name": "Schedule",
+  "key": "scheduleSlide",
+  "visible": false,
+  "settings": {
+   "showingWhen": "prerace"
+  },
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "seasonStandings": {
+  "name": "Season standings",
+  "key": "seasonStandings",
+  "visible": false,
+  "settings": {
+   "selectedCarClass": "Mixed",
+   "driversPerPage": 10,
+   "page": 1
+  },
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "standingsTower": {
+  "name": "Tower",
+  "key": "standingsTower",
+  "visible": false,
+  "driversPerPage": 45,
+  "page": 1,
+  "showName": "Driver",
+  "dynamicData": "gapToLeader",
+  "disableOverlays": [
+   "midraceResults",
+   "standingsTicker",
+   "sessionResults",
+   "startingOrder"
+  ],
+  "carClass": "Mixed",
+  "hideField": null,
+  "driverNameTypeId": "lastName"
+ },
+ "standingsTicker": {
+  "name": "Banner",
+  "key": "standingsTicker",
+  "visible": false,
+  "disableOverlays": [
+   "midraceResults",
+   "standingsTower",
+   "sessionResults",
+   "startingOrder"
+  ]
+ },
+ "standingsInfo": {
+  "name": "Standings Info",
+  "key": "standingsInfo",
+  "visible": false,
+  "driversPerPage": 20,
+  "page": 1,
+  "disableOverlays": [
+   "standingsTicker",
+   "sessionResults",
+   "startingOrder"
+  ]
+ },
+ "startingOrder": {
+  "name": "Starting order",
+  "key": "startingOrder",
+  "visible": false,
+  "settings": {
+   "selectedCarClass": "Mixed"
+  },
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "sessionResults": {
+  "name": "Session results",
+  "key": "sessionResults",
+  "visible": false,
+  "settings": {
+   "selectedCarClass": "Mixed",
+   "selectedSession": null,
+   "driversPerPage": 10,
+   "page": 1
+  },
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "midraceResults": {
+  "name": "Mid-race results",
+  "key": "midraceResults",
+  "visible": false,
+  "settings": {
+   "selectedCarClass": "Mixed",
+   "driversPerPage": 10,
+   "page": 1
+  },
+  "disableOverlays": {
+   "group": "all"
+  }
+ },
+ "replayTransition": {
+  "name": "Show replay",
+  "key": "replayTransition",
+  "visible": false,
+  "replayIsActive": false,
+  "activeReplayEventIndex": -1,
+  "settings": {
+   "selectedDriver": null,
+   "selectedCamera": null,
+   "secondsToGoBack": 30
+  },
+  "disableOverlays": {
+   "group": "all",
+   "except": [
+    "driverInfo",
+    "sessionInfo"
+   ],
+   "disableInstantly": false
+  },
+  "enableOverlays": {
+   "overlays": [
+    "driverInfo",
+    "sessionInfo"
+   ],
+   "enableInstantly": false
+  }
+ },
+ "videoSlide": {
+  "name": "Play video",
+  "key": "videoSlide",
+  "visible": false,
+  "disableOverlays": {
+   "group": "all"
+  }
+ }
+}

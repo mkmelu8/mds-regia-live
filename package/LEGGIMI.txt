@@ -1,0 +1,139 @@
+﻿REGIA LIVE - ISTRUZIONI
+=======================
+
+Regia di una gara di rFactor 2 da un solo PC e un solo monitor.
+La regia sono tre pannelli che stanno sempre sopra il gioco: MARK (a sinistra),
+PILOTI (a destra) e COMANDI (sotto). Si spostano e si ridimensionano come qualsiasi
+finestra, e la regia ricorda dove li hai messi. Nessuna finestra nera.
+All'avvio la regia apre rFactor 2 in finestra e lo mette nello spazio tra i pannelli.
+Camere, replay e grafiche li fa il gioco: la regia li comanda. OBS cattura il gioco e
+trasmette quello, con le grafiche già dentro.
+
+Va sul PC da cui si fa la regia, con il gioco aperto da spettatore.
+Non serve installare nulla: Python è già dentro questa cartella. Nessuna password:
+la regia si apre solo su questo PC.
+
+Prima versione di prova: alcune parti sono da verificare in una gara vera (in fondo).
+
+
+0. PROVA SENZA GIOCO (5 minuti, consigliata)
+---------------------------------------------
+Doppio clic su  prova-senza-gioco.bat
+Si aprono i tre pannelli e, al centro, un gioco finto con piloti inventati.
+Ogni tanto succede un contatto o un'uscita di pista: compare un mark, cliccalo.
+Per finire: "Chiudi la regia" nel pannello COMANDI.
+
+
+1. INSTALLARE PLUGIN E GRAFICHE (una volta)
+-------------------------------------------
+Con rFactor 2 chiuso, doppio clic su  installa-plugin.bat
+- copia le impostazioni del plugin delle camere rF2autocam (spengono i suoi replay
+  automatici: i replay li fa la regia, solo quelli che servono);
+- il plugin rF2autocam non è nel pacchetto (non è nostro): se il gioco ce l'ha già lo lascia,
+  altrimenti ti dice dove scaricarlo, dalla pagina del suo autore:
+  https://forum.studio-397.com/index.php?threads/rfactor-2-automated-camera-plugin.49441/
+  Il file rF2autocam_x64.dll va in  <rFactor 2>\Bin64\Plugins ;
+- copia le grafiche MDS (logo e colore) nella cartella  overlays\MDS  del gioco e le
+  sceglie in  UserData\player\overlays-config.json ;
+- imposta in  UserData\player\player.json  due opzioni consigliate da Studio 397 per le
+  dirette: "Active Sleep Time" -1 e "Pause If Focus Lost" false (il gioco non rallenta
+  e non si ferma quando clicchi sui pannelli).
+Di ogni file cambiato resta una copia con data e ora nel nome.
+Se trova il server di gioco acceso su quel PC si ferma: la regia va su un altro PC.
+
+Poi, nelle opzioni del gioco:
+- porta al massimo la durata del replay istantaneo;
+- limita i fotogrammi a quelli della diretta (Max Framerate, per esempio 60).
+Consiglio: un nome da spettatore che inizia con _ (per esempio _regia) rende più
+precisi i movimenti delle auto.
+
+
+2. OGNI VOLTA CHE SI FA LA REGIA
+--------------------------------
+1. Doppio clic su  avvia.bat. Si aprono i tre pannelli e parte rFactor 2.
+   Prima di avviarlo la regia imposta rFactor 2 per la diretta: risoluzione 1920x1080
+   in finestra (UserData\Config_DX11.ini), 20 auto visibili (player.JSON) e plugin
+   della camera acceso (CustomPluginVariables.JSON). Cambia solo quelle voci, con una
+   copia di sicurezza accanto a ogni file. I valori si cambiano in config.json nella
+   cartella dei dati (game_width, game_height, visible_cars).
+2. Entra nel server come spettatore. Il gioco si sistema da solo tra i pannelli.
+   Spegni le etichette grandi sopra le auto con il tasto "Vehicle labels" del gioco.
+3. In OBS: Fonti > + > "Cattura gioco" > rFactor 2. È quello che va in onda.
+   L'audio del gioco si prende con "Audio desktop".
+4. Nel pannello COMANDI: "Grafiche nel gioco" su "Accese", poi le grafiche che vuoi.
+   Spie Gioco, Plugin e Grafiche nel gioco verdi.
+
+PER FINIRE: chiudi rFactor 2. Appena è chiuso la regia rimette da sola le impostazioni
+di prima (risoluzione, finestra, auto visibili) e spegne il plugin della camera.
+Poi "Chiudi la regia" (o la X del pannello COMANDI). Se chiudi prima la regia, le
+impostazioni tornano come prima appena chiudi il gioco.
+
+
+3. COME SI USA
+--------------
+- PILOTI: clic su un pilota = va in camera e ci resta.
+  Il plugin si spegne da solo (Ctrl+A) finché non premi "Camera automatica" (tasto A).
+  Il plugin delle camere sceglie da solo auto e camera ogni pochi secondi e non si
+  comanda dall'esterno: ha solo il tasto Ctrl+A, che la regia preme per te.
+- MARK: a ogni contatto, uscita di pista, testacoda, sorpasso, nuovo leader, ritiro
+  o arrivo il programma mette un mark 10 secondi prima del fatto, con il colore del tipo.
+  Gli ultimi arrivati sono evidenziati, quelli già visti più tenui.
+  Clic sul mark (nel pannello o sulla linea del tempo) = replay del gioco da quel punto.
+  "Torna in diretta" (tasto Esc) chiude il replay; altrimenti finisce da solo.
+- REPLAY AUTOMATICI: con "Automatici" la regia manda da sola i replay importanti,
+  con una pausa tra uno e l'altro. Con "Li scelgo io" li decidi tu.
+- GRAFICHE NEL GIOCO: "Accese" / "Spente" le fa disegnare o no dal gioco.
+  I pulsanti accendono e spengono le singole grafiche: torre, sessione e tempi, box pilota,
+  duello, gruppo, qualifica, banner, griglia, classifica, risultati, intro, evento,
+  conto alla rovescia, campionato, video. Accenderne una spegne da sola quelle che si
+  sovrapporrebbero, come nel pannello di rFactor 2.
+  Testi, classi e pagine della torre: link "pannello di rFactor 2" sotto i pulsanti.
+  Durante un replay la regia mette la tendina e le grafiche di replay del gioco; tornati
+  in diretta rimette quelle di prima.
+- PANNELLI: "Rimetti a posto" riporta pannelli e gioco come all'inizio; "Riapri i
+  pannelli" riapre quelli chiusi per sbaglio.
+- TASTI (con un pannello davanti): Esc diretta, A camera automatica, R replay dell'ultimo mark.
+
+
+4. GRAFICHE MDS
+---------------
+Sono le grafiche di rFactor 2 con logo e colore MDS, nella cartella  overlays\MDS  del gioco:
+- config.json : nome della serie, titoli della presentazione, telecronisti
+  (le voci con scritto "DA COMPILARE"), colore;
+- images\logo-mds.png : il logo;
+- custom.css : regole di stile in più, per chi vuole cambiare l'aspetto.
+Guida completa: docs.studio-397.com, pagina "Broadcast Overlays".
+
+
+5. DA VERIFICARE NELLA PRIMA PROVA
+----------------------------------
+Segnate cosa succede, ci serve per sistemare il programma:
+- rFactor 2 parte da solo, in finestra, e si mette tra i pannelli?
+- i pannelli restano sopra il gioco? il gioco va a scatti quando clicchi sui pannelli?
+- il clic su un pilota lo mette davvero in camera? il plugin si spegne con Ctrl+A?
+  (se la spia del plugin dice il contrario del vero, premi il pulsante Ctrl+A)
+- il clic su un mark apre il replay del gioco al punto giusto? si torna in diretta?
+- i mark arrivano per i contatti e le uscite di pista vere? troppi? troppo pochi?
+- con "Accese" le grafiche compaiono nel gioco, con il logo MDS? i pulsanti funzionano?
+- fino a quanto indietro il gioco tiene il replay (i mark più vecchi hanno una clessidra).
+- alla chiusura, rimettere il gioco come prima funziona?
+
+In caso di problemi: fotografate lo schermo e mandate la foto, con il file regia.log
+(cartella C:\Users\<nome>\AppData\Local\MDS-Regia), a chi vi ha dato il programma.
+
+MODALITA' OBS (una finestra sola: OBS)
+--------------------------------------
+1. Doppio clic su avvia-obs.bat: non si apre nessuna finestra, il programma
+   gira in sottofondo e avvia rFactor 2, impostato per la diretta come sopra.
+   Alla chiusura del gioco le impostazioni tornano come prima.
+2. In OBS: menu Pannelli > Pannelli browser personalizzati. Tre righe:
+     Mark      http://127.0.0.1:8097/?p=mark
+     Piloti    http://127.0.0.1:8097/?p=piloti
+     Comandi   http://127.0.0.1:8097/?p=comandi
+   Applica, poi trascina i tre pannelli sui bordi della finestra di OBS.
+   Si fa una volta sola: OBS li ricorda. Il pannello Comandi sta bene in verticale,
+   accanto all'anteprima: in un pannello stretto i comandi si mettono in colonna
+   (Camera, Grafiche, Replay, Regia).
+3. Per spegnere il programma: "Chiudi la regia" nel pannello Comandi.
+   Se i pannelli sono bianchi, il programma non e' avviato.
+

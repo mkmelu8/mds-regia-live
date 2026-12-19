@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Regia · Sipario</title>
+<link rel="stylesheet" href="/static/sipario.css">
+<script src="/static/sipario.js" defer></script>
+</head>
+<!-- For OBS: a browser source 1920x1080 over the game. See-through while the game is on air;
+     the curtain comes down when the session changes (or by hand from the controls panel). -->
+<body>
+<div id="curtain" aria-live="polite">
+  <div class="band"></div>
+  <img src="/static/logo-mds.png" alt="MDS">
+  <p id="kicker"></p>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="bar"><span></span></div>
+</div>
+</body>
+</html>

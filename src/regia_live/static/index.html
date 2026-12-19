@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regia live</title>
+<link rel="stylesheet" href="/static/regia.css">
+<script src="/static/format.js" defer></script>
+<script src="/static/regia.js" defer></script>
+</head>
+<!-- One page, three floating panels: ?p=mark, ?p=piloti, ?p=comandi (and ?p=gioco in the test
+     without the game). Without ?p every panel is shown, for a browser on its own. -->
+<body>
+<aside id="book" class="panel" aria-labelledby="h-marks">
+  <h2 id="h-marks">Mark <small>clic: replay</small></h2>
+  <ol id="marks"></ol>
+</aside>
+
+<aside id="field" class="panel" aria-labelledby="h-field">
+  <h2 id="h-field">Piloti <small>clic: in camera</small></h2>
+  <ol id="drivers"></ol>
+</aside>
+
+<div id="game" class="panel" aria-label="Gioco simulato">
+  <canvas id="simfeed" width="1280" height="720"></canvas>
+</div>
+
+<div id="desk" class="panel">
+  <header>
+    <ul id="lights"></ul>
+    <p id="onair" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <p class="keys">Esc diretta · A camera automatica · R ultimo mark</p>
+    <button id="quit" title="Chiude la regia: prima chiede conferma">Chiudi la regia</button>
+    <p id="game-note" class="hint" hidden></p>
+  </header>
+  <div id="timeline" aria-label="Linea del tempo dei mark">
+    <div id="ticks"></div>
+    <span id="t-from"></span><span id="t-to"></span>
+  </div>
+  <div id="controls">
+    <section aria-labelledby="h-cam">
+      <h2 id="h-cam">Camera</h2>
+      <p id="oncam"></p>
+      <div class="row">
+        <button id="auto" aria-keyshortcuts="A">Camera automatica · A</button>
+        <button id="sync" title="Premilo se il plugin fa il contrario di quello che dice la spia">Ctrl+A</button>
+      </div>
+      <div id="cameras" class="row wrap"></div>
+    </section>
+
+    <section aria-labelledby="h-gfx">
+      <h2 id="h-gfx">Grafiche <small id="gfx-set"></small></h2>
+      <div class="row" id="in-game" role="group" aria-label="Grafiche disegnate dal gioco">
+        <button data-value="true">Accese</button>
+        <button data-value="false">Spente</button>
+      </div>
+      <div id="graphics"></div>
+      <fieldset id="driver-opts" disabled>
+        <legend>Box pilota</legend>
+        <label><input type="checkbox" id="car-data"> Dati auto</label>
+        <div id="entry-info" role="radiogroup" aria-label="Nomi nel box pilota"></div>
+      </fieldset>
+      <p id="gfx-wait" class="hint" hidden>Le grafiche si attivano quando il gioco risponde.</p>
+      <p class="hint" id="gfx-more" hidden>Testi, classi e pagine delle grafiche:
+        <a id="rf2-panel" target="_blank" rel="noopener">pannello di rFactor 2</a>.</p>
+    </section>
+
+    <section aria-labelledby="h-rep">
+      <h2 id="h-rep">Replay</h2>
+      <div class="row">
+        <button id="live" class="primary" hidden aria-keyshortcuts="Escape">Torna in diretta · Esc</button>
+        <button id="last" aria-keyshortcuts="R">Ultimo mark · R</button>
+      </div>
+      <div class="row" id="replay-mode">
+        <button data-value="false">Li scelgo io</button>
+        <button data-value="true">Automatici</button>
+      </div>
+      <form id="replay-set" class="inline">
+        <label>Durata <select name="replay_s"><option>8</option><option>10</option><option>14</option><option>20</option><option>30</option></select> s</label>
+        <label>Prima <select name="preroll_s"><option>5</option><option>8</option><option>10</option><option>15</option></select> s</label>
+        <label title="Solo per i replay automatici">Automatici da <select name="replay_min"><option value="50">bassa</option><option value="65">media</option><option value="75">alta</option><option value="90">solo i grandi</option></select></label>
+        <label><input type="checkbox" name="slow"> Lento</label>
+      </form>
+    </section>
+
+    <section id="regia-sec" aria-labelledby="h-more">
+      <h2 id="h-more">Regia</h2>
+      <div class="row" id="session-row">
+        <button id="curtain" title="Copre il gioco in OBS con la grafica MDS (sorgente browser /sipario)">Sipario</button>
+        <button id="curtain-auto" title="Il sipario scende da solo quando cambia la sessione e si alza quando il gioco è pronto">Sipario auto</button>
+        <button id="session-gfx" title="A ogni sessione (prove, qualifica, gara) accende le grafiche adatte">Grafiche auto</button>
+      </div>
+      <div class="row wrap">
+        <button id="layout-reset" title="Pannelli e gioco tornano nella disposizione di partenza">Rimetti a posto</button>
+        <button id="reopen" title="Riapre i pannelli chiusi per sbaglio">Riapri i pannelli</button>
+      </div>
+      <div id="simulator" hidden>
+        <h2>Simulazione</h2>
+        <div class="row wrap">
+          <button data-event="grid">Griglia</button>
+          <button data-event="start">Via</button>
+          <button data-event="contact">Contatto</button>
+          <button data-event="offtrack">Uscita</button>
+          <button data-event="leader">Leader</button>
+          <button data-event="yellow">Gialla</button>
+          <button data-event="finish">Arrivo</button>
+          <button data-event="session">Sessione dopo</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog id="closing" aria-labelledby="h-closing">
+  <h2 id="h-closing">Chiudere la regia?</h2>
+  <p id="closing-text">Si chiudono i pannelli. Il gioco resta aperto.</p>
+  <form method="dialog" class="row">
+    <button value="yes" class="primary">Chiudi la regia</button>
+    <button value="" autofocus>Annulla</button>
+  </form>
+</dialog>
+</body>
+</html>

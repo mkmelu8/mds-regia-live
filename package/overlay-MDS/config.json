@@ -1,0 +1,131 @@
+{
+  "startInMulticlassMode": false,
+  "seriesName": "MDS",
+  "seriesRoundNumber": 1,
+  "trackName": "",
+  "trackLocation": "",
+  "eventDate": "",
+  "seasonName": "1",
+  "colors": {
+    "series": {
+      "backgroundColor": "#C4161C",
+      "color": ""
+    },
+    "carClasses": {
+      "LMP2": {
+        "backgroundColor": "#3b6aaf",
+        "color": ""
+      },
+      "LMP3": {
+        "backgroundColor": "#db55e6",
+        "color": ""
+      },
+      "GTE": {
+        "backgroundColor": "#d60f00",
+        "color": ""
+      },
+      "GT3": {
+        "backgroundColor": "#4fd34e",
+        "color": ""
+      }
+    }
+  },
+  "overlays": {
+    "banner": {
+      "scrollingInterval": 10000
+    },
+    "broll": {
+      "fileName": "",
+      "autoEnableWith": [],
+      "autoDisableWith": [],
+      "autoToggleWith": []
+    },
+    "countdown": {
+      "countdownSeconds": 300,
+      "backgroundVideo": "",
+      "backgroundImage": "",
+      "logos": [
+        "logo-mds.png"
+      ]
+    },
+    "eventSlide": {
+      "customData": [
+        {
+          "title": "Gara",
+          "value": "DA COMPILARE"
+        },
+        {
+          "title": "Durata",
+          "value": "DA COMPILARE"
+        }
+      ]
+    },
+    "extendedBattleBox": {
+      "maxDriverCount": 5,
+      "maxGap": 2
+    },
+    "inraceSeasonStandings": {
+      "driverCount": 10
+    },
+    "introSlide": {
+      "broadcastDirector": "DA COMPILARE",
+      "commentators": [
+        "DA COMPILARE"
+      ]
+    },
+    "raceUpdateBox": {
+      "durationSeconds": 10,
+      "classLeadersIntervalSeconds": 600,
+      "hashtagsIntervalSeconds": 630,
+      "toggleWithSessionInfoBox": true
+    },
+    "scheduleSlide": {
+      "name": "Calendario",
+      "prependRoundNumber": false
+    },
+    "tower": {
+      "multiClassRowCount": 5,
+      "scrollingListConfig": {
+        "topRowCount": 3,
+        "scrollingRowCount": 7,
+        "scrollingInterval": 10000
+      },
+      "attackMode": {
+        "displayTimeRemaining": 30
+      }
+    },
+    "videoSlide": {
+      "videos": []
+    }
+  },
+  "pitStopTimers": {
+    "pitLaneTimer": {
+      "enabled": true
+    },
+    "pitBoxTimer": {
+      "enabled": true
+    }
+  },
+  "ads": {
+    "leftAd": "logo-mds.png",
+    "rightAd": "logo-mds.png",
+    "rightCyclingAds": [],
+    "rightCyclingAdsInterval": 20000
+  },
+  "images": {
+    "seriesBigImage": "logo-mds.png"
+  },
+  "socialMedia": {
+    "hashtags": [
+      "#MDS",
+      "#rFactor2"
+    ]
+  },
+  "liveTiming": {
+    "tableMaxRows": 20,
+    "stickyRows": 3,
+    "cycleRowsDelaySeconds": 10,
+    "multiClassMode": false,
+    "multiClassRowCount": 5
+  }
+}

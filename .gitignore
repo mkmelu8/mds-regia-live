@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+package/GUIDA-RAPIDA.pdf
+# Third-party plugin: kept next to the package, not in git
+package/plugin-rF2autocam/
